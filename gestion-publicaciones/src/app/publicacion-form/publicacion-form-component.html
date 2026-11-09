@@ -1,0 +1,140 @@
+<div class="form-blog">
+  <h2>Nueva Publicación de Blog</h2>
+
+  <form (ngSubmit)="onSubmit()" novalidate>
+
+    <!-- Título -->
+    <div class="campo">
+      <label for="title">Título</label>
+      <input
+        id="title"
+        type="text"
+        [formControl]="title"
+        placeholder="Título del artículo"
+      />
+      <div
+        *ngIf="title.touched && title.invalid"
+        class="error"
+      >
+        El título es obligatorio.
+      </div>
+    </div>
+
+    <!-- Descripción -->
+    <div class="campo">
+      <label for="description">Descripción</label>
+      <textarea
+        id="description"
+        [formControl]="description"
+        placeholder="Escribe la descripción del artículo"
+        rows="4"
+      ></textarea>
+      <div
+        *ngIf="description.touched && description.invalid"
+        class="error"
+      >
+        La descripción es obligatoria.
+      </div>
+    </div>
+
+    <!-- Categoría -->
+    <div class="campo">
+      <label for="category">Categoría</label>
+      <select id="category" [formControl]="category">
+        <option value="">-- Selecciona una categoría --</option>
+        <option *ngFor="let c of categorias" [value]="c">{{ c }}</option>
+      </select>
+      <div
+        *ngIf="category.touched && category.invalid"
+        class="error"
+      >
+        Selecciona una categoría.
+      </div>
+    </div>
+
+    <!-- Etiquetas -->
+    <div class="campo">
+      <label for="tags">Etiquetas (separadas por comas)</label>
+      <input
+        id="tags"
+        type="text"
+        [formControl]="tags"
+        placeholder="ej: angular, css, html"
+      />
+      <small class="texto-ayuda">
+        Ejemplo: angular, css, html, javascript
+      </small>
+    </div>
+
+    <!-- Email del autor -->
+    <div class="campo">
+      <label for="email">Email del autor</label>
+      <input
+        id="email"
+        type="email"
+        [formControl]="email"
+        placeholder="autor@ejemplo.com"
+      />
+      <div *ngIf="email.touched && email.invalid" class="error">
+        Introduce un email válido.
+      </div>
+    </div>
+
+    <!-- Publicar ahora / Programar -->
+    <fieldset class="campo">
+      <legend>Publicación</legend>
+      <div class="opcion-publicacion">
+        <input
+          type="checkbox"
+          id="publishNow"
+          [formControl]="publishNow"
+        />
+        <label for="publishNow">Publicar ahora</label>
+      </div>
+    </fieldset>
+
+    <!-- Fecha de publicación -->
+    <div class="campo">
+      <label for="publishDate">Fecha de publicación</label>
+      <input
+        id="publishDate"
+        type="date"
+        [formControl]="publishDate"
+      />
+      <div
+        *ngIf="!publishNow.value && publishDate.touched && publishDate.invalid"
+        class="error"
+      >
+        La fecha es obligatoria si no publicas ahora.
+      </div>
+      <small *ngIf="publishNow.value" class="texto-ayuda">
+        La fecha se ignorará porque se publicará ahora.
+      </small>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="acciones">
+      <button type="button" class="btn-secondary" (click)="onReset()">
+        Limpiar formulario
+      </button>
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="!formularioValido"
+      >
+        Guardar publicación
+      </button>
+    </div>
+
+  </form>
+
+  <!-- Vista previa de los datos -->
+  <div *ngIf="mostrarVistaPrevia" class="vista-previa">
+    <h3>Vista previa de la publicación</h3>
+    <pre>{{ obtenerPublicacion() | json }}</pre>
+    <button type="button" class="btn-secondary" (click)="alternarVistaPrevia()">
+      Ocultar vista previa
+    </button>
+  </div>
+
+</div>
