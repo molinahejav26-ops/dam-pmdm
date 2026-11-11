@@ -1,140 +1,100 @@
-<div class="form-blog">
-  <h2>Nueva Publicación de Blog</h2>
+<div class="container mt-4 mb-5">
+  <h2 class="mb-4">Gestión de Publicaciones del Blog</h2>
 
-  <form (ngSubmit)="onSubmit()" novalidate>
-
+  <form (ngSubmit)="sendPost()">
     <!-- Título -->
-    <div class="campo">
-      <label for="title">Título</label>
-      <input
-        id="title"
-        type="text"
-        [formControl]="title"
-        placeholder="Título del artículo"
-      />
-      <div
-        *ngIf="title.touched && title.invalid"
-        class="error"
-      >
-        El título es obligatorio.
-      </div>
+    <div class="mb-3">
+      <label for="title" class="form-label">Título</label>
+      <input 
+        type="text" 
+        id="title" 
+        class="form-control" 
+        [formControl]="title" 
+        placeholder="Escribe el título del artículo">
     </div>
 
     <!-- Descripción -->
-    <div class="campo">
-      <label for="description">Descripción</label>
-      <textarea
-        id="description"
-        [formControl]="description"
-        placeholder="Escribe la descripción del artículo"
-        rows="4"
-      ></textarea>
-      <div
-        *ngIf="description.touched && description.invalid"
-        class="error"
-      >
-        La descripción es obligatoria.
-      </div>
+    <div class="mb-3">
+      <label for="description" class="form-label">Descripción</label>
+      <textarea 
+        id="description" 
+        class="form-control" 
+        rows="4" 
+        [formControl]="description" 
+        placeholder="Resumen o contenido del artículo"></textarea>
     </div>
 
     <!-- Categoría -->
-    <div class="campo">
-      <label for="category">Categoría</label>
-      <select id="category" [formControl]="category">
-        <option value="">-- Selecciona una categoría --</option>
-        <option *ngFor="let c of categorias" [value]="c">{{ c }}</option>
+    <div class="mb-3">
+      <label for="category" class="form-label">Categoría</label>
+      <select id="category" class="form-select" [formControl]="category">
+        <option value="" disabled selected>Selecciona una categoría</option>
+        @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+        }
       </select>
-      <div
-        *ngIf="category.touched && category.invalid"
-        class="error"
-      >
-        Selecciona una categoría.
-      </div>
     </div>
 
     <!-- Etiquetas -->
-    <div class="campo">
-      <label for="tags">Etiquetas (separadas por comas)</label>
-      <input
-        id="tags"
-        type="text"
-        [formControl]="tags"
-        placeholder="ej: angular, css, html"
-      />
-      <small class="texto-ayuda">
-        Ejemplo: angular, css, html, javascript
-      </small>
+    <div class="mb-3">
+      <label for="tags" class="form-label">Etiquetas</label>
+      <input 
+        type="text" 
+        id="tags" 
+        class="form-control" 
+        [formControl]="tags" 
+        placeholder="Ejemplo: angular, typescript, web (separadas por comas)">
     </div>
 
     <!-- Email del autor -->
-    <div class="campo">
-      <label for="email">Email del autor</label>
-      <input
-        id="email"
-        type="email"
-        [formControl]="email"
-        placeholder="autor@ejemplo.com"
-      />
-      <div *ngIf="email.touched && email.invalid" class="error">
-        Introduce un email válido.
+    <div class="mb-3">
+      <label for="email" class="form-label">Email del Autor</label>
+      <input 
+        type="email" 
+        id="email" 
+        class="form-control" 
+        [formControl]="email" 
+        placeholder="autor@ejemplo.com">
+    </div>
+
+    <!-- Opción de Publicación -->
+    <div class="mb-3">
+      <label class="form-label d-block">Publicación</label>
+      
+      <div class="form-check form-check-inline">
+        <input 
+          class="form-check-input" 
+          type="radio" 
+          id="publishNowOption" 
+          value="now" 
+          [formControl]="publishNow">
+        <label class="form-check-label" for="publishNowOption">Publicar ahora</label>
+      </div>
+
+      <div class="form-check form-check-inline">
+        <input 
+          class="form-check-input" 
+          type="radio" 
+          id="publishScheduleOption" 
+          value="schedule" 
+          [formControl]="publishNow">
+        <label class="form-check-label" for="publishScheduleOption">Programar fecha</label>
       </div>
     </div>
 
-    <!-- Publicar ahora / Programar -->
-    <fieldset class="campo">
-      <legend>Publicación</legend>
-      <div class="opcion-publicacion">
-        <input
-          type="checkbox"
-          id="publishNow"
-          [formControl]="publishNow"
-        />
-        <label for="publishNow">Publicar ahora</label>
+    <!-- Fecha de publicación (Solo si se selecciona programar) -->
+    @if (publishNow.value === 'schedule') {
+      <div class="mb-3">
+        <label for="publishDate" class="form-label">Fecha y hora de publicación</label>
+        <input 
+          type="datetime-local" 
+          id="publishDate" 
+          class="form-control" 
+          [formControl]="publishDate">
       </div>
-    </fieldset>
+    }
 
-    <!-- Fecha de publicación -->
-    <div class="campo">
-      <label for="publishDate">Fecha de publicación</label>
-      <input
-        id="publishDate"
-        type="date"
-        [formControl]="publishDate"
-      />
-      <div
-        *ngIf="!publishNow.value && publishDate.touched && publishDate.invalid"
-        class="error"
-      >
-        La fecha es obligatoria si no publicas ahora.
-      </div>
-      <small *ngIf="publishNow.value" class="texto-ayuda">
-        La fecha se ignorará porque se publicará ahora.
-      </small>
-    </div>
-
-    <!-- Botones de acción -->
-    <div class="acciones">
-      <button type="button" class="btn-secondary" (click)="onReset()">
-        Limpiar formulario
-      </button>
-      <button
-        type="submit"
-        class="btn-primary"
-        [disabled]="!formularioValido"
-      >
-        Guardar publicación
-      </button>
-    </div>
-
+    <!-- Botón enviar -->
+    <button type="submit" class="btn btn-primary">Guardar Publicación</button>
   </form>
-
-  <!-- Vista previa de los datos -->
-  <div *ngIf="mostrarVistaPrevia" class="vista-previa">
-    <h3>Vista previa de la publicación</h3>
-    <pre>{{ obtenerPublicacion() | json }}</pre>
-    <button type="button" class="btn-secondary" (click)="alternarVistaPrevia()">
-      Ocultar vista previa
-    </button>
-  </div>
-
 </div>
