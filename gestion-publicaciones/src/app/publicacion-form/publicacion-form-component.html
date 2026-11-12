@@ -1,140 +1,57 @@
-<div class="form-blog">
+<div class="container mt-5">
   <h2>Nueva Publicación de Blog</h2>
 
-  <form (ngSubmit)="onSubmit()" novalidate>
+  <div class="row g-3">
 
-    <!-- Título -->
-    <div class="campo">
-      <label for="title">Título</label>
-      <input
-        id="title"
-        type="text"
-        [formControl]="title"
-        placeholder="Título del artículo"
-      />
-      <div
-        *ngIf="title.touched && title.invalid"
-        class="error"
-      >
-        El título es obligatorio.
-      </div>
+    <div class="col-12">
+      <label for="title" class="form-label">Título</label>
+      <input id="title" type="text" class="form-control" [formControl]="title" placeholder="Título del artículo" />
     </div>
 
-    <!-- Descripción -->
-    <div class="campo">
-      <label for="description">Descripción</label>
-      <textarea
-        id="description"
-        [formControl]="description"
-        placeholder="Escribe la descripción del artículo"
-        rows="4"
-      ></textarea>
-      <div
-        *ngIf="description.touched && description.invalid"
-        class="error"
-      >
-        La descripción es obligatoria.
-      </div>
+    <div class="col-12">
+      <label for="description" class="form-label">Descripción</label>
+      <textarea id="description" class="form-control" [formControl]="description" rows="4" placeholder="Descripción"></textarea>
     </div>
 
-    <!-- Categoría -->
-    <div class="campo">
-      <label for="category">Categoría</label>
-      <select id="category" [formControl]="category">
-        <option value="">-- Selecciona una categoría --</option>
-        <option *ngFor="let c of categorias" [value]="c">{{ c }}</option>
+    <div class="col-12">
+      <label for="category" class="form-label">Categoría</label>
+      <select id="category" class="form-select" [formControl]="category">
+        <option value="">-- Selecciona --</option>
+        <option value="Tecnología">Tecnología</option>
+        <option value="Diseño">Diseño</option>
+        <option value="Programación">Programación</option>
+        <option value="Novedades">Novedades</option>
       </select>
-      <div
-        *ngIf="category.touched && category.invalid"
-        class="error"
-      >
-        Selecciona una categoría.
-      </div>
     </div>
 
-    <!-- Etiquetas -->
-    <div class="campo">
-      <label for="tags">Etiquetas (separadas por comas)</label>
-      <input
-        id="tags"
-        type="text"
-        [formControl]="tags"
-        placeholder="ej: angular, css, html"
-      />
-      <small class="texto-ayuda">
-        Ejemplo: angular, css, html, javascript
-      </small>
+    <div class="col-12">
+      <label for="tags" class="form-label">Etiquetas (separadas por comas)</label>
+      <input id="tags" type="text" class="form-control" [formControl]="tags" placeholder="ej: angular, css" />
     </div>
 
-    <!-- Email del autor -->
-    <div class="campo">
-      <label for="email">Email del autor</label>
-      <input
-        id="email"
-        type="email"
-        [formControl]="email"
-        placeholder="autor@ejemplo.com"
-      />
-      <div *ngIf="email.touched && email.invalid" class="error">
-        Introduce un email válido.
-      </div>
+    <div class="col-12">
+      <label for="email" class="form-label">Email del autor</label>
+      <input id="email" type="email" class="form-control" [formControl]="email" placeholder="autor@ejemplo.com" />
     </div>
 
-    <!-- Publicar ahora / Programar -->
-    <fieldset class="campo">
-      <legend>Publicación</legend>
-      <div class="opcion-publicacion">
-        <input
-          type="checkbox"
-          id="publishNow"
-          [formControl]="publishNow"
-        />
-        <label for="publishNow">Publicar ahora</label>
-      </div>
-    </fieldset>
-
-    <!-- Fecha de publicación -->
-    <div class="campo">
-      <label for="publishDate">Fecha de publicación</label>
-      <input
-        id="publishDate"
-        type="date"
-        [formControl]="publishDate"
-      />
-      <div
-        *ngIf="!publishNow.value && publishDate.touched && publishDate.invalid"
-        class="error"
-      >
-        La fecha es obligatoria si no publicas ahora.
-      </div>
-      <small *ngIf="publishNow.value" class="texto-ayuda">
-        La fecha se ignorará porque se publicará ahora.
-      </small>
+    <div class="col-12">
+      <fieldset class="border p-2">
+        <legend class="form-label">Publicación</legend>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="publishNow" [formControl]="publishNow" />
+          <label class="form-check-label" for="publishNow">Publicar ahora</label>
+        </div>
+      </fieldset>
     </div>
 
-    <!-- Botones de acción -->
-    <div class="acciones">
-      <button type="button" class="btn-secondary" (click)="onReset()">
-        Limpiar formulario
-      </button>
-      <button
-        type="submit"
-        class="btn-primary"
-        [disabled]="!formularioValido"
-      >
-        Guardar publicación
-      </button>
+    <div class="col-12">
+      <label for="publishDate" class="form-label">Fecha de publicación</label>
+      <input id="publishDate" type="date" class="form-control" [formControl]="publishDate" />
     </div>
 
-  </form>
+    <div class="col-12">
+      <button type="button" class="btn btn-primary" (click)="onSubmit()">Guardar publicación</button>
+    </div>
 
-  <!-- Vista previa de los datos -->
-  <div *ngIf="mostrarVistaPrevia" class="vista-previa">
-    <h3>Vista previa de la publicación</h3>
-    <pre>{{ obtenerPublicacion() | json }}</pre>
-    <button type="button" class="btn-secondary" (click)="alternarVistaPrevia()">
-      Ocultar vista previa
-    </button>
   </div>
-
 </div>
