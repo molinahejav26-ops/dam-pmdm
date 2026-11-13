@@ -1,0 +1,155 @@
+<form [formGroup]="clinicaForm" class="row g-3">
+    <div class="col-md-6">
+        <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+        <input id="nombre" type="text" formControlName="nombre" class="form-control"
+            [class.is-invalid]="isInvalidField('nombre')" />
+        @if(isInvalidField('nombre')) {
+        <div class="invalid-feedback">
+            @if(clinicaForm.get('nombre')?.hasError('required')) { El nombre es obligatorio }
+            @if(clinicaForm.get('nombre')?.hasError('minlength')) { Mínimo 2 caracteres }
+            @if(clinicaForm.get('nombre')?.hasError('maxlength')) { Máximo 30 caracteres }
+            @if(clinicaForm.get('nombre')?.hasError('pattern')) { Solo se permiten letras }
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="apellidos" class="form-label">Apellidos <span class="text-danger">*</span></label>
+        <input id="apellidos" type="text" formControlName="apellidos" class="form-control"
+            [class.is-invalid]="isInvalidField('apellidos')" />
+        @if(isInvalidField('apellidos')) {
+        <div class="invalid-feedback">
+            @if(clinicaForm.get('apellidos')?.hasError('required')) { Los apellidos son obligatorios }
+            @if(clinicaForm.get('apellidos')?.hasError('minlength')) { Mínimo 2 caracteres }
+            @if(clinicaForm.get('apellidos')?.hasError('maxlength')) { Máximo 50 caracteres }
+            @if(clinicaForm.get('apellidos')?.hasError('pattern')) { Solo se permiten letras }
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="telefono" class="form-label">Teléfono de conacto <span class="text-danger">*</span></label>
+        <input id="telefono" type="tel" formControlName="telefono" class="form-control"
+            [class.is-invalid]="isInvalidField('telefono')" />
+        @if(isInvalidField('telefono')) {
+        <div class="invalid-feedback">
+            @if(clinicaForm.get('telefono')?.hasError('required')) { El telefono es obligatorios }
+            @if(clinicaForm.get('telefono')?.hasError('pattern')) { Introduce un teléfono español válido }
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+        <input id="email" type="email" formControlName="email" class="form-control"
+            [class.is-invalid]="isInvalidField('email')" />
+        @if(isInvalidField('email')) {
+        <div class="invalid-feedback">
+            @if(clinicaForm.get('email')?.hasError('required')) { El email es obligatorios }
+            @if(clinicaForm.get('email')?.hasError('email')) { Formato de email no válido }
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="nombreMascota" class="form-label">Nombre mascota <span class="text-danger">*</span></label>
+        <input id="nombreMascota" type="text" formControlName="nombreMascota" class="form-control"
+            [class.is-invalid]="isInvalidField('nombreMascota')" />
+        @if(isInvalidField('nombreMascota')) {
+        <div class="invalid-feedback">
+            @if(clinicaForm.get('nombreMascota')?.hasError('required')) { El nombre de la mascota es obligatorio }
+            @if(clinicaForm.get('nombreMascota')?.hasError('minlength')) { Entre 2 y 20 caracteres }
+            @if(clinicaForm.get('nombreMascota')?.hasError('maxlength')) { Entre 2 y 20 caracteres }
+            @if(clinicaForm.get('nombreMascota')?.hasError('pattern')) { Solo letras, espacios y guiones }
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="especie" class="form-label">Especie <span class="text-danger">*</span></label>
+        <select id="especie" formControlName="especie" class="form-select"
+            [class.is-invalid]="isInvalidField('especie')">
+            <option value="">Selecciona una especie...</option>
+            <option value="perro">Perro</option>
+            <option value="gato">Gato</option>
+            <option value="ave">Ave</option>
+            <option value="otro">Otro</option>
+        </select>
+        @if(isInvalidField('especie')) {
+        <div class="invalid-feedback">
+            Selecciona una especie
+        </div>
+        }
+    </div>
+
+    <!-- Sexo -->
+
+    <!--<div class="col-md-6">
+        <label for="sexo" class="form-label">Sexo <span class="text-danger">*</span></label>
+        <radio id="sexo" formControlName="sexo" class="form-select"
+            [class.is-invalid]="isInvalidField('sexo')">
+            <option value="macho">Macho</option>
+            <option value="hembra">Hembra</option>
+
+        </radio>
+        @if(isInvalidField('sexo')) {
+        <div class="invalid-feedback">
+            Selecciona el sexo
+        </div>
+        }
+    </div> -->
+
+    <div class="col-md-6">
+        <label for="raza" class="form-label">Raza <span class="text-danger">*</span></label>
+        <input id="raza" type="text" formControlName="raza" class="form-control"
+            [class.is-invalid]="isInvalidField('raza')" />
+        @if(isInvalidField('raza')) {
+        <div class="invalid-feedback">
+            @if(clinicaForm.get('raza')?.hasError('pattern')) { Máximo 40 caracteres }
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="edad" class="form-label">Edad <span class="text-danger">*</span></label>
+        <input id="edad" type="number" formControlName="edad" class="form-control"
+            [class.is-invalid]="isInvalidField('edad')" />
+        @if(isInvalidField('edad')) {
+        <div class="invalid-feedback">
+            @if(clinicaForm.get('edad')?.hasError('required')) { La edad es obligatoria }
+            @if(clinicaForm.get('edad')?.hasError('min')) { La edad debe estar entre 0 y 30 años }
+            @if(clinicaForm.get('edad')?.hasError('max')) { La edad debe estar entre 0 y 30 años }
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="peso" class="form-label">Peso <span class="text-danger">*</span></label>
+        <input id="peso" type="number" formControlName="peso" class="form-control"
+            [class.is-invalid]="isInvalidField('peso')" />
+        @if(isInvalidField('peso')) {
+        <div class="invalid-feedback">
+            @if(clinicaForm.get('peso')?.hasError('required')) { El peso es obligatorio }
+            @if(clinicaForm.get('peso')?.hasError('min')) { El peso debe estar entre 0,1 y 90 kg }
+            @if(clinicaForm.get('peso')?.hasError('max')) { El peso debe estar entre 0,1 y 90 kg }
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="microchip" class="form-label">Microchip <span class="text-danger">*</span></label>
+        <input id="microchip" type="text" formControlName="microchip" class="form-control"
+            [class.is-invalid]="isInvalidField('microchip')" />
+        @if(isInvalidField('microchip')) {
+        <div class="invalid-feedback">
+            @if(clinicaForm.get('microchip')?.hasError('required')) { El microchip es obligatorio }
+            @if(clinicaForm.get('microchip')?.hasError('min')) { El microchip debe tener exactamente 15 dígitos numéricos }
+        </div>
+        }
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary mb-3" [disabled]="clinicaForm.invalid">Enviar</button>
+    </div>
+</form>
+

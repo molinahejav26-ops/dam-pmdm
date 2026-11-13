@@ -1,1 +1,135 @@
-<p>register-form-page works!</p>
+<form [formGroup]="registerForm" class="row g-3">
+    <div class="col-md-6">
+        <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+        <input id="nombre" type="text" formControlName="nombre" class="form-control"
+            [class.is-invalid]="isInvalidField('nombre')" />
+        @if(isInvalidField('nombre')) {
+        <div class="invalid-feedback">
+            @if(registerForm.get('nombre')?.hasError('required')) { El nombre es obligatorio }
+            @if(registerForm.get('nombre')?.hasError('minlength')) { Mínimo 2 caracteres }
+            @if(registerForm.get('nombre')?.hasError('maxlength')) { Máximo 30 caracteres }
+            @if(registerForm.get('nombre')?.hasError('pattern')) { Solo se permiten letras }
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="apellidos" class="form-label">Apellidos <span class="text-danger">*</span></label>
+        <input id="apellidos" type="text" formControlName="apellidos" class="form-control"
+            [class.is-invalid]="isInvalidField('apellidos')" />
+        @if(isInvalidField('apellidos')) {
+        <div class="invalid-feedback">
+            @if(registerForm.get('apellidos')?.hasError('required')) { Los apellidos son obligatorios }
+            @if(registerForm.get('apellidos')?.hasError('minlength')) { Mínimo 2 caracteres }
+            @if(registerForm.get('apellidos')?.hasError('maxlength')) { Máximo 50 caracteres }
+            @if(registerForm.get('apellidos')?.hasError('pattern')) { Solo se permiten letras }
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="dni" class="form-label">DNI/NIE <span class="text-danger">*</span></label>
+        <input id="dni" type="text" formControlName="dni" class="form-control"
+            [class.is-invalid]="isInvalidField('dni')" />
+        @if(isInvalidField('dni')) {
+        <div class="invalid-feedback">
+            Formato no válido
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="telefono" class="form-label">Teléfono móvil <span class="text-danger">*</span></label>
+        <input id="telefono" type="tel" formControlName="telefono" class="form-control"
+            [class.is-invalid]="isInvalidField('telefono')" />
+        @if(isInvalidField('telefono')) {
+        <div class="invalid-feedback">
+            Introduce un móvil español válido
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="usuario" class="form-label">Nombre de usuario <span class="text-danger">*</span></label>
+        <input id="usuario" type="text" formControlName="usuario" class="form-control"
+            [class.is-invalid]="isInvalidField('usuario')" />
+        @if(isInvalidField('usuario')) {
+        <div class="invalid-feedback">
+            @if(registerForm.get('usuario')?.hasError('required') || registerForm.get('usuario')?.hasError('minlength') || registerForm.get('usuario')?.hasError('maxlength')) {
+                Entre 4 y 15 caracteres
+            }
+            @if(registerForm.get('usuario')?.hasError('pattern')) {
+                Debe empezar por letra y no contener espacios ni símbolos
+            }
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+        <input id="email" type="email" formControlName="email" class="form-control"
+            [class.is-invalid]="isInvalidField('email')" />
+        @if(isInvalidField('email')) {
+        <div class="invalid-feedback">
+            @if(registerForm.get('email')?.hasError('required')) { El email es obligatorio }
+            @if(registerForm.get('email')?.hasError('email')) { Formato de email no válido }
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="password" class="form-label">Contraseña <span class="text-danger">*</span></label>
+        <input id="password" type="password" formControlName="password" class="form-control"
+            [class.is-invalid]="isInvalidField('password')" />
+        @if(isInvalidField('password')) {
+        <div class="invalid-feedback">
+            @if(registerForm.get('password')?.hasError('required')) { La contraseña es obligatoria }
+            @if(registerForm.get('password')?.hasError('minlength')) { Mínimo 8 caracteres }
+            @if(registerForm.get('password')?.hasError('maxlength')) { Máximo 20 caracteres }
+            @if(registerForm.get('password')?.hasError('pattern')) { Debe tener mayúscula, minúscula, número y carácter especial }
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="curso" class="form-label">Curso de interés <span class="text-danger">*</span></label>
+        <select id="curso" formControlName="curso" class="form-select"
+            [class.is-invalid]="isInvalidField('curso')">
+            <option value="">Selecciona un curso...</option>
+            <option value="angular">Angular</option>
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
+        </select>
+        @if(isInvalidField('curso')) {
+        <div class="invalid-feedback">
+            Selecciona un curso
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="horas" class="form-label">Horas disponibles a la semana <span class="text-danger">*</span></label>
+        <input id="horas" type="number" formControlName="horas" class="form-control"
+            [class.is-invalid]="isInvalidField('horas')" />
+        @if(isInvalidField('horas')) {
+        <div class="invalid-feedback">
+            Entre 2 y 40 horas
+        </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <label for="codigoPostal" class="form-label">Código postal <span class="text-danger">*</span></label>
+        <input id="codigoPostal" type="text" formControlName="codigoPostal" class="form-control"
+            [class.is-invalid]="isInvalidField('codigoPostal')" />
+        @if(isInvalidField('codigoPostal')) {
+        <div class="invalid-feedback">
+            Código postal no válido
+        </div>
+        }
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary mb-3" [disabled]="registerForm.invalid">Registrarse</button>
+    </div>
+</form>

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <div class="container mt-5">
   <h2>Nueva Publicación de Blog</h2>
 
@@ -55,3 +56,105 @@
 
   </div>
 </div>
+=======
+<div class="container mt-4 mb-5">
+  <h2 class="mb-4">Gestión de Publicaciones del Blog</h2>
+
+  <form (ngSubmit)="sendPost()">
+    <!-- Título -->
+    <div class="mb-3">
+      <label for="title" class="form-label">Título</label>
+      <input 
+        type="text" 
+        id="title" 
+        class="form-control" 
+        [formControl]="title" 
+        placeholder="Escribe el título del artículo">
+    </div>
+
+    <!-- Descripción -->
+    <div class="mb-3">
+      <label for="description" class="form-label">Descripción</label>
+      <textarea 
+        id="description" 
+        class="form-control" 
+        rows="4" 
+        [formControl]="description" 
+        placeholder="Resumen o contenido del artículo"></textarea>
+    </div>
+
+    <!-- Categoría -->
+    <div class="mb-3">
+      <label for="category" class="form-label">Categoría</label>
+      <select id="category" class="form-select" [formControl]="category">
+        <option value="" disabled selected>Selecciona una categoría</option>
+        @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+        }
+      </select>
+    </div>
+
+    <!-- Etiquetas -->
+    <div class="mb-3">
+      <label for="tags" class="form-label">Etiquetas</label>
+      <input 
+        type="text" 
+        id="tags" 
+        class="form-control" 
+        [formControl]="tags" 
+        placeholder="Ejemplo: angular, typescript, web (separadas por comas)">
+    </div>
+
+    <!-- Email del autor -->
+    <div class="mb-3">
+      <label for="email" class="form-label">Email del Autor</label>
+      <input 
+        type="email" 
+        id="email" 
+        class="form-control" 
+        [formControl]="email" 
+        placeholder="autor@ejemplo.com">
+    </div>
+
+    <!-- Opción de Publicación -->
+    <div class="mb-3">
+      <label class="form-label d-block">Publicación</label>
+      
+      <div class="form-check form-check-inline">
+        <input 
+          class="form-check-input" 
+          type="radio" 
+          id="publishNowOption" 
+          value="now" 
+          [formControl]="publishNow">
+        <label class="form-check-label" for="publishNowOption">Publicar ahora</label>
+      </div>
+
+      <div class="form-check form-check-inline">
+        <input 
+          class="form-check-input" 
+          type="radio" 
+          id="publishScheduleOption" 
+          value="schedule" 
+          [formControl]="publishNow">
+        <label class="form-check-label" for="publishScheduleOption">Programar fecha</label>
+      </div>
+    </div>
+
+    <!-- Fecha de publicación (Solo si se selecciona programar) -->
+    @if (publishNow.value === 'schedule') {
+      <div class="mb-3">
+        <label for="publishDate" class="form-label">Fecha y hora de publicación</label>
+        <input 
+          type="datetime-local" 
+          id="publishDate" 
+          class="form-control" 
+          [formControl]="publishDate">
+      </div>
+    }
+
+    <!-- Botón enviar -->
+    <button type="submit" class="btn btn-primary">Guardar Publicación</button>
+  </form>
+</div>
+>>>>>>> a1c1522f3b1cc849fe4f240828a994f05a6f63cf
